@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>کلاسینو | کلاس آنلاین</title>
+<title>کلاس‌بان | کلاس آنلاین</title>
 <script>
 try{var _m=navigator.deviceMemory,_c=navigator.hardwareConcurrency;if((_m&&_m<=2)||(_c&&_c<=4)||/Android [4-6]\./.test(navigator.userAgent))document.documentElement.className+=" lite"}catch(e){}
 if(!Object.values)Object.values=function(o){return Object.keys(o).map(function(k){return o[k]})};
@@ -100,10 +100,10 @@ body.erasing #board,body.erasing #scratch{cursor:none!important}
 .msg.flash{animation:msgflash 1.4s ease}@keyframes msgflash{0%,60%{box-shadow:0 0 0 2px rgba(125,177,245,.9);background:rgba(125,177,245,.18)}100%{box-shadow:none}}
 </style></head>
 <body><noscript><div style="padding:14px;text-align:center;background:#7f1d1d;color:#fff">جاوااسکریپت مرورگر غیرفعال است؛ برای استفاده از کلاس آن را فعال کن.</div></noscript><div class="bg" id="bg"><i style="width:360px;height:360px;background:#2a5db0;top:-80px;right:-60px"></i><i style="width:300px;height:300px;background:#5a3aa8;bottom:-60px;left:-40px;animation-delay:-6s"></i></div><div class="wrap">
-<header class="top"><div><div class="brand">کلاس<span>ینو</span></div><div class="muted">کلاس زنده، تخته مشترک و پرسش‌وپاسخ</div></div><div id="userbar" class="muted"></div></header>
+<header class="top"><div><div class="brand">کلاس‌<span>بان</span></div><div class="muted">کلاس زنده، تخته مشترک و پرسش‌وپاسخ</div></div><div id="userbar" class="muted"></div></header>
 
 <section id="setup" class="card auth hidden">
-<h1>اتصال به سرویس کلاسینو</h1>
+<h1>اتصال به سرویس کلاس‌بان</h1>
 <p class="muted">برای ثبت‌نام و ورود، یک پروژه Supabase لازم است. آدرس پروژه و کلید عمومی را یک‌بار اینجا وارد کن.</p>
 <div class="field"><label>Project URL</label><input id="sbUrl" type="url" placeholder="https://xxxxxxxx.supabase.co"></div>
 <div class="field"><label>Anon / Publishable Key</label><input id="sbKey" type="text" placeholder="کلید عمومی پروژه"></div>
@@ -113,7 +113,7 @@ body.erasing #board,body.erasing #scratch{cursor:none!important}
 </section>
 
 <section id="auth" class="card auth">
-<h1>ورود به کلاسینو</h1><p class="muted">برای ساخت کلاس یا پیوستن به کلاس وارد حساب خود شوید.</p>
+<h1>ورود به کلاس‌بان</h1><p class="muted">برای ساخت کلاس یا پیوستن به کلاس وارد حساب خود شوید.</p>
 <div class="field"><label>نام کاربری</label><input id="username" type="text" autocomplete="username" maxlength="20" placeholder="مثلاً ali_123"></div>
 <div class="field"><label>رمز عبور</label><input id="password" type="password" autocomplete="new-password" placeholder="حداقل ۸ کاراکتر"></div>
 <div class="actions"><button id="signup">ساخت حساب</button><button id="login" class="secondary">ورود</button></div><p id="authmsg" class="error"></p>
@@ -122,13 +122,21 @@ body.erasing #board,body.erasing #scratch{cursor:none!important}
 <section id="lobby" class="card hidden" style="max-width:650px;margin:7vh auto">
 <h1>خوش آمدی 👋</h1><p class="muted">یک کلاس جدید بساز یا با کد کلاس وارد شو.</p>
 <div class="field"><label>نام نمایشی</label><input id="displayName" placeholder="مثلاً علی"></div>
-<div class="actions"><button id="createRoom">＋ ساخت کلاس جدید</button></div>
+<div id="creditBox" class="notice hidden" style="margin:10px 0"></div>
+<div class="actions"><button id="createRoom">＋ ساخت کلاس جدید</button><button id="adminBtn" class="secondary hidden">⚙️ مدیریت اعتبار</button></div>
+<div id="adminPanel" class="hidden" style="margin:14px 0;padding:14px;border:1px dashed rgba(150,170,200,.45);border-radius:14px">
+<b>⚙️ مدیریت اعتبار معلم‌ها</b>
+<div class="field"><label>نام کاربری معلم</label><input id="admUser" placeholder="مثلاً ali_math" autocomplete="off" autocapitalize="off"></div>
+<div class="field"><label>مقدار (دقیقه)</label><input id="admMin" type="number" min="1" inputmode="numeric" placeholder="مثلاً ۱۸۰ برای ۳ ساعت"></div>
+<div class="actions"><button class="secondary admq" data-m="60">۱ ساعت</button><button class="secondary admq" data-m="180">۳ ساعت</button><button class="secondary admq" data-m="360">۶ ساعت</button><button class="secondary admq" data-m="600">۱۰ ساعت</button></div>
+<div class="actions"><button id="admAdd">＋ افزودن اعتبار</button><button id="admSub" class="secondary">− کسر اعتبار</button></div>
+<p id="admmsg" class="error"></p><div id="admList" class="muted" style="line-height:2"></div></div>
 <div class="field"><label>کد کلاس</label><input id="roomInput" maxlength="8" placeholder="کد کلاس را وارد کن"></div>
 <button id="joinRoom" class="secondary">ورود به کلاس</button><p id="lobbymsg" class="error"></p>
 <div style="margin-top:20px"><button id="logout" class="secondary">خروج از حساب</button></div>
 </section>
 <section id="classroom" class="hidden">
-<div class="roombar" style="margin-bottom:16px"><span class="pill">کلاس زنده</span><span>کد کلاس: <span id="roomCode" class="roomcode"></span></span><button id="copyCode" class="secondary">کپی کد</button><span id="connPill" class="pill">⏳ در حال اتصال…</span><span id="presence" class="status"><i class="dot"></i> در انتظار اتصال</span><span style="margin-right:auto"></span><button id="leave" class="secondary">خروج از کلاس</button></div>
+<div class="roombar" style="margin-bottom:16px"><span class="pill">کلاس زنده</span><span>کد کلاس: <span id="roomCode" class="roomcode"></span></span><button id="copyCode" class="secondary">کپی کد</button><span id="connPill" class="pill">⏳ در حال اتصال…</span><span id="creditPill" class="pill hidden"></span><span id="presence" class="status"><i class="dot"></i> در انتظار اتصال</span><span style="margin-right:auto"></span><button id="leave" class="secondary">خروج از کلاس</button></div>
 <div class="layout">
 <div class="card board-card"><div class="board-head"><div><b>تخته و فضای تدریس</b><div class="muted">نوشتن روان، حل تمرین و تدریس روی صفحات کتاب</div></div><span class="pill" id="boardRole">معلم</span></div>
 <div id="permissionPanel" class="permission hidden"><b style="font-size:12px">دسترسی دانش‌آموزان</b><label><input type="checkbox" id="allowDraw"> اجازه نوشتن و رسم</label><label><input type="checkbox" id="allowErase"> اجازه پاک‌کردن</label><label><input type="checkbox" id="attnOn" checked> تأیید حضور دوره‌ای دانش‌آموزان</label><label>هر <select id="attnMin" style="width:auto;padding:4px 8px"><option value="5">۵</option><option value="10" selected>۱۰</option><option value="15">۱۵</option><option value="20">۲۰</option><option value="30">۳۰</option></select> دقیقه</label><span class="tool-label" id="permissionStatus">فقط معلم می‌تواند تخته را ویرایش کند.</span></div>
@@ -6652,6 +6660,7 @@ const DEFAULT_SUPABASE_URL = "https://ptagyrrcsfpfkmnaygge.supabase.co";
 const DEFAULT_SUPABASE_KEY = "sb_publishable_YkDDs64njp8KzBK3lmVY2g_i7lwp-fy";
 const $ = (id) => document.getElementById(id);
 let sb = null, user = null, profile = "", room = "", channel = null, isTeacher = false;
+let creditAdmin = false, tickTimer = 0, tickFails = 0, warned5 = false, watchTimer = 0, kicking = false;
 const CANVAS_FILTER = (function() {
   try {
     return "filter" in document.createElement("canvas").getContext("2d");
@@ -6705,6 +6714,7 @@ function askConfirm(text) {
 function show(id) {
   document.documentElement.classList.toggle("incls", id === "classroom");
   ["setup", "auth", "lobby", "classroom"].forEach((x) => $(x).classList.toggle("hidden", x !== id));
+  if (id === "lobby") refreshCredit();
 }
 function setMsg(id, text, ok = false) {
   const el = $(id);
@@ -6856,6 +6866,160 @@ function enterLobby() {
   $("userbar").textContent = "@" + profile;
   $("displayName").value = localStorage.getItem("classino-name") || profile;
 }
+/* ===== اعتبار ساعتی معلم‌ها (سمت سرور در Supabase: فایل classino-credits.sql) ===== */
+function fmtCredit(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60);
+  return (h ? attFa(h) + " ساعت و " : "") + attFa(m) + " دقیقه";
+}
+async function getCredit() {
+  try {
+    const { data, error } = await sb.rpc("my_credit");
+    return error || !data ? null : data;
+  } catch (e) {
+    return null;
+  }
+}
+async function refreshCredit() {
+  if (!sb || !user) return;
+  const c = await getCredit(), box = $("creditBox");
+  if (!c) {
+    box.classList.add("hidden");
+    $("adminBtn").classList.add("hidden");
+    return;
+  }
+  creditAdmin = !!c.admin;
+  $("adminBtn").classList.toggle("hidden", !creditAdmin);
+  if (!creditAdmin) $("adminPanel").classList.add("hidden");
+  box.classList.remove("hidden");
+  box.textContent = creditAdmin ? "👑 حساب مدیر: ساخت و تدریس کلاس نامحدود است." : c.seconds > 0 ? "⏱ اعتبار تدریس: " + fmtCredit(c.seconds) : "⏱ اعتبار تدریس نداری. می‌توانی با کد وارد کلاس دیگران شوی، ولی برای ساخت کلاس باید ساعت بخری.";
+}
+function startTick() {
+  stopTick();
+  warned5 = false;
+  tickFails = 0;
+  creditTick(true);
+  tickTimer = setInterval(() => creditTick(false), 1e4);
+}
+function stopTick() {
+  clearInterval(tickTimer);
+  tickTimer = 0;
+  const pill = $("creditPill");
+  if (pill) pill.classList.add("hidden");
+}
+async function creditTick(first) {
+  if (!room || !isTeacher || !sb) return stopTick();
+  let res = null, missing = false;
+  try {
+    const { data, error } = await sb.rpc("room_tick", { p_room: room, p_first: !!first });
+    if (error) missing = /Could not find the function|PGRST202|does not exist/i.test(error.message + (error.code || ""));
+    else res = data;
+  } catch (e) {
+  }
+  if (missing) return stopTick();
+  if (!res) {
+    if (++tickFails >= 18) endForCredit("ارتباط با سرور اعتبار قطع شد؛ کلاس بسته شد. دوباره وارد شو.");
+    return;
+  }
+  tickFails = 0;
+  const pill = $("creditPill");
+  if (res.admin) return pill.classList.add("hidden");
+  pill.textContent = "⏱ مانده: " + fmtCredit(res.seconds);
+  pill.classList.remove("hidden");
+  if (res.seconds <= 300 && res.seconds > 0 && !warned5) {
+    warned5 = true;
+    toast("⏱ کمتر از ۵ دقیقه از اعتبار کلاس مانده است.");
+  }
+  if (res.seconds <= 0) endForCredit("اعتبار ساعتی تمام شد و کلاس بسته شد.");
+}
+async function endForCredit(msg) {
+  stopTick();
+  const ch = channel, ping = () => ch.send({ type: "broadcast", event: "credit_end", payload: {} });
+  try {
+    if (ch) await ping();
+  } catch (e) {
+  }
+  toast(msg);
+  try {
+    if (ch) {
+      await new Promise((r) => setTimeout(r, 700));
+      await ping();
+    }
+  } catch (e) {
+  }
+  await leaveRoom();
+}
+function startWatch() {
+  stopWatch();
+  if (!isTeacher) watchTimer = setInterval(creditWatch, 1e4);
+}
+function stopWatch() {
+  clearInterval(watchTimer);
+  watchTimer = 0;
+}
+async function creditWatch() {
+  if (!room || isTeacher || !sb) return stopWatch();
+  try {
+    const { data, error } = await sb.rpc("room_credit_ok", { p_room: room });
+    if (!error && data === false) kickForCredit();
+  } catch (e) {
+  }
+}
+async function kickForCredit() {
+  if (kicking || isTeacher || !room) return;
+  kicking = true;
+  try {
+    stopWatch();
+    await leaveRoom();
+    setMsg("lobbymsg", "⏱ اعتبار ساعتی معلم تمام شد. منتظر تشکیل کلاس جدید باشید.");
+    toast("اعتبار ساعتی معلم تمام شد. منتظر تشکیل کلاس جدید باشید.");
+  } finally {
+    kicking = false;
+  }
+}
+$("adminBtn").onclick = () => {
+  const p = $("adminPanel");
+  p.classList.toggle("hidden");
+  if (!p.classList.contains("hidden")) admRefresh();
+};
+document.querySelectorAll(".admq").forEach((b) => b.onclick = () => {
+  $("admMin").value = b.dataset.m;
+});
+async function admRefresh() {
+  const { data, error } = await sb.rpc("admin_list");
+  const box = $("admList");
+  if (error) return box.textContent = "";
+  box.textContent = "";
+  (data || []).forEach((r) => {
+    const d = document.createElement("div");
+    d.textContent = r.out_username + " ← " + fmtCredit(r.out_seconds);
+    d.style.cursor = "pointer";
+    d.onclick = () => {
+      $("admUser").value = r.out_username;
+    };
+    box.append(d);
+  });
+  if (!(data || []).length) box.textContent = "هنوز به هیچ معلمی اعتبار داده نشده است.";
+}
+async function admApply(sign) {
+  const u = normalizeUsername($("admUser").value), mins = Math.round(+$("admMin").value);
+  if (!validUsername(u)) return setMsg("admmsg", "نام کاربری معلم معتبر نیست.");
+  if (!(mins > 0 && mins <= 1e5)) return setMsg("admmsg", "مقدار دقیقه را درست وارد کن.");
+  $("admAdd").disabled = $("admSub").disabled = true;
+  try {
+    const { data, error } = await sb.rpc("admin_add_time", { p_username: u, p_seconds: sign * mins * 60, p_note: null });
+    if (error) {
+      const m = String(error.message);
+      return setMsg("admmsg", /USER_NOT_FOUND/.test(m) ? "کاربری با این نام‌کاربری پیدا نشد (معلم باید اول حساب بسازد)." : /NOT_ADMIN/.test(m) ? "دسترسی مدیر نداری." : "ناموفق بود: " + m);
+    }
+    setMsg("admmsg", "انجام شد. اعتبار «" + u + "» الان: " + fmtCredit(data), true);
+    admRefresh();
+  } finally {
+    $("admAdd").disabled = $("admSub").disabled = false;
+  }
+}
+$("admAdd").onclick = () => admApply(1);
+$("admSub").onclick = () => admApply(-1);
 function makeRoom() {
   return __async(this, null, function* () {
     if (!micPrimed) primeMic();
@@ -6864,7 +7028,12 @@ function makeRoom() {
     localStorage.setItem("classino-name", profile);
     for (let i = 0; i < 5; i++) {
       room = randomCode();
-      const { error } = yield sb.from("class_rooms").insert({ room_code: room, owner_id: user.id });
+      const { error } = yield sb.rpc("create_room", { p_code: room });
+      if (error && /NO_CREDIT/.test(error.message)) {
+        setMsg("lobbymsg", "اعتبار ساعتی نداری. برای ساخت و تدریس کلاس، ساعت بخر و از مدیر بخواه حسابت را فعال کند.");
+        refreshCredit();
+        return;
+      }
       if (!error) {
         isTeacher = true;
         updateZoomUI();
@@ -6892,6 +7061,13 @@ function joinRoom() {
     const { data, error } = yield sb.from("class_rooms").select("room_code,owner_id,allow_student_draw,allow_student_erase,pdf_path,pdf_name,pdf_page").eq("room_code", room).maybeSingle();
     if (error || !data) return setMsg("lobbymsg", error ? "بررسی کلاس ناموفق بود: " + error.message : "کلاسی با این کد پیدا نشد. کلاس‌های قبلی باید دوباره ساخته شوند.");
     isTeacher = data.owner_id === user.id;
+    if (isTeacher) {
+      const c = yield getCredit();
+      if (c && !c.admin && c.seconds <= 0) {
+        isTeacher = false;
+        return setMsg("lobbymsg", "اعتبار ساعتی این حساب تمام شده است. برای ادامه‌ی تدریس، ساعت بخر و از مدیر بخواه حسابت را فعال کند.");
+      }
+    }
     updateZoomUI();
     loadGrants();
     roomSettings = { allow_student_draw: !!data.allow_student_draw, allow_student_erase: !!data.allow_student_erase };
@@ -6904,6 +7080,13 @@ function joinRoom() {
 function startRoom() {
   return __async(this, null, function* () {
     setMsg("lobbymsg", "");
+    if (isTeacher) {
+      startTick();
+      stopWatch();
+    } else {
+      stopTick();
+      startWatch();
+    }
     scLog = [];
     scQ = [];
     setScratch(false, false);
@@ -6915,7 +7098,16 @@ function startRoom() {
     questionCache = [];
     if (channel) yield sb.removeChannel(channel);
     channel = sb.channel("class-" + room, { config: { broadcast: { self: false }, presence: { key: user.id } } });
-    channel.on("broadcast", { event: "stroke" }, ({ payload }) => drawRemote(payload)).on("broadcast", { event: "clear" }, () => clearCanvas(false)).on("broadcast", { event: "chat" }, ({ payload }) => addMessage(payload.name, payload.text)).on("broadcast", { event: "qna_new" }, ({ payload }) => renderQuestion(payload)).on("broadcast", { event: "qna_answer" }, ({ payload }) => updateQuestionAnswer(payload)).on("broadcast", { event: "signal" }, ({ payload }) => handleSignal(payload)).on("broadcast", { event: "strokes" }, ({ payload }) => enqueueRemote(unpackStrokes(payload), false)).on("broadcast", { event: "room_settings" }, ({ payload }) => applyRoomSettings(payload)).on("broadcast", { event: "pdf_changed" }, ({ payload }) => loadSharedPdf(payload)).on("broadcast", { event: "need_board" }, ({ payload }) => {
+    channel.on("broadcast", { event: "stroke" }, ({ payload }) => drawRemote(payload)).on("broadcast", { event: "clear" }, () => clearCanvas(false)).on("broadcast", { event: "chat" }, ({ payload }) => addMessage(payload.name, payload.text)).on("broadcast", { event: "credit_end" }, () => __async(null, null, function* () {
+      if (isTeacher || !room) return;
+      let ok = false;
+      try {
+        const { data, error } = yield sb.rpc("room_credit_ok", { p_room: room });
+        ok = error ? false : data !== false;
+      } catch (e) {
+      }
+      if (!ok) kickForCredit();
+    })).on("broadcast", { event: "qna_new" }, ({ payload }) => renderQuestion(payload)).on("broadcast", { event: "qna_answer" }, ({ payload }) => updateQuestionAnswer(payload)).on("broadcast", { event: "signal" }, ({ payload }) => handleSignal(payload)).on("broadcast", { event: "strokes" }, ({ payload }) => enqueueRemote(unpackStrokes(payload), false)).on("broadcast", { event: "room_settings" }, ({ payload }) => applyRoomSettings(payload)).on("broadcast", { event: "pdf_changed" }, ({ payload }) => loadSharedPdf(payload)).on("broadcast", { event: "need_board" }, ({ payload }) => {
       if (isTeacher) {
         const to = payload && payload.from;
         sendBoard(to);
@@ -7595,6 +7787,8 @@ $("copyCode").onclick = () => __async(null, null, function* () {
 });
 function leaveRoom() {
   return __async(this, null, function* () {
+    stopTick();
+    stopWatch();
     following = true;
     grants = /* @__PURE__ */ new Set();
     lastView = null;
@@ -8019,7 +8213,7 @@ $("savePng").onclick = () => {
   }
   x.drawImage(canvas, 0, 0);
   const a = document.createElement("a");
-  a.download = "classino-" + room + ".png";
+  a.download = "classban-" + room + ".png";
   a.href = c.toDataURL("image/png");
   a.click();
 };
