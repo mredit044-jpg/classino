@@ -98,6 +98,10 @@ body.erasing #board,body.erasing #scratch{cursor:none!important}
 .msg .rbtn{display:inline-block;margin-top:5px;font-size:11px;color:#7db1f5;cursor:pointer;opacity:.75;-webkit-user-select:none;user-select:none}.msg .rbtn:hover{opacity:1;text-decoration:underline}.msg span.body{display:block}
 .msg.flash{animation:msgflash 1.4s ease}@keyframes msgflash{0%,60%{box-shadow:0 0 0 2px rgba(125,177,245,.9);background:rgba(125,177,245,.18)}100%{box-shadow:none}}
 button,label,input{touch-action:manipulation}button:active{transform:scale(.96);filter:brightness(1.25)}
+#boards{position:relative}#focusBtn{position:absolute;top:8px;left:8px;z-index:20;padding:6px 12px;font-size:13px}
+.focus #boards{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;margin:0;padding:0;max-width:none;background:#000;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;overflow:auto}
+.focus #canvasWrap,.focus #scratchWrap:not(.hidden){margin:0;padding:0;flex:none;height:auto!important;max-height:100vh!important}
+.focus #focusBtn{position:fixed;opacity:.45}
 </style></head>
 <body><noscript><div style="padding:14px;text-align:center;background:#7f1d1d;color:#fff">جاوااسکریپت مرورگر غیرفعال است؛ برای استفاده از کلاس آن را فعال کن.</div></noscript><div class="bg" id="bg"><i style="width:360px;height:360px;background:#2a5db0;top:-80px;right:-60px"></i><i style="width:300px;height:300px;background:#5a3aa8;bottom:-60px;left:-40px;animation-delay:-6s"></i></div><div class="wrap">
 <header class="top"><div><div class="brand">کلاس‌<span>بان</span></div><div class="muted">کلاس زنده، تخته مشترک و پرسش‌وپاسخ</div></div><div id="userbar" class="muted"></div></header>
@@ -142,7 +146,7 @@ button,label,input{touch-action:manipulation}button:active{transform:scale(.96);
 <div id="permissionPanel" class="permission hidden"><b style="font-size:12px">دسترسی دانش‌آموزان</b><label><input type="checkbox" id="allowDraw"> اجازه نوشتن و رسم</label><label><input type="checkbox" id="allowErase"> اجازه پاک‌کردن</label><label><input type="checkbox" id="attnOn" checked> تأیید حضور دوره‌ای دانش‌آموزان</label><label>هر <select id="attnMin" style="width:auto;padding:4px 8px"><option value="5">۵</option><option value="10" selected>۱۰</option><option value="15">۱۵</option><option value="20">۲۰</option><option value="30">۳۰</option></select> دقیقه</label><span class="tool-label" id="permissionStatus">فقط معلم می‌تواند تخته را ویرایش کند.</span></div>
 <div class="pdfbar" id="pdfBar"><label class="file-label" id="pdfUploadLabel">＋ بارگذاری PDF یا عکس<input id="pdfUpload" type="file" accept="application/pdf,image/*" multiple></label><button id="scratchBtn" class="secondary hidden">📝 چرک‌نویس</button><span id="pdfCtl" class="pdfctl hidden"><button id="prevPage" class="secondary" disabled>صفحه قبل</button><span id="pageInfo" class="page-info">تخته سفید</span><button id="nextPage" class="secondary" disabled>صفحه بعد</button><input id="pageNum" type="number" min="1" placeholder="شماره صفحه" class="hidden" style="width:98px;padding:7px 9px"><button id="goPage" class="secondary hidden">برو</button><button id="pdfDark" class="secondary" title="تیره‌کردن صفحه PDF">PDF تیره</button><button id="pdfCompatBtn" class="secondary" title="اگر حروف PDF به‌هم‌ریخته بود این را عوض کن">فونت سازگار</button></span><button id="removePdf" class="secondary hidden">بستن PDF</button><span id="pdfName" class="tool-label"></span></div>
 <div class="tools" style="margin-bottom:12px"><button id="pen" class="secondary active">✏️ قلم آزاد</button><button id="lineTool" class="secondary">📏 خط‌کش</button><button id="eraser" class="secondary">🧽 پاک‌کن</button><button id="panTool" class="secondary" title="لمس برای اسکرول صفحه">🖐 حرکت</button><input id="color" type="color" value="#f8fafc" title="رنگ قلم"><span id="swatches" style="display:inline-flex;gap:5px"></span><span class="tool-label">ضخامت</span><input id="penWidth" type="range" min="1" max="18" value="4" title="ضخامت قلم"><span id="widthValue" class="tool-label">۴</span><button id="undo" class="secondary" title="Ctrl+Z">↩ بازگشت</button><button id="clear" class="secondary">🗑 پاک‌کردن نوشته‌ها</button><button id="savePng" class="secondary">💾 ذخیره تصویر</button><span class="zoombar"><button id="zoomOut" class="secondary" title="کوچک‌نمایی" disabled>➖</button><button id="zoomLabel" class="secondary" title="بازگشت به ۱۰۰٪">100٪</button><button id="zoomIn" class="secondary" title="بزرگ‌نمایی (Ctrl + چرخ ماوس)">➕</button><button id="followBtn" class="secondary hidden" title="هم‌زمان با معلم زوم و جابه‌جا شو">👁 دنبال‌کردن معلم</button></span></div>
-<div class="boards" id="boards"><div class="canvas-wrap" id="canvasWrap"><div id="zoomLayer"><canvas id="pdfCanvas" width="1280" height="800"></canvas><canvas id="board" width="1280" height="800"></canvas></div></div><div class="canvas-wrap hidden" id="scratchWrap"><div class="schead"><b class="tool-label">📝 چرک‌نویس</b><button id="scClear" class="secondary hidden" style="padding:4px 9px;font-size:12px">پاک‌کردن</button></div><canvas id="scratch" width="2000" height="2500"></canvas></div></div>
+<div class="boards" id="boards"><button type="button" id="focusBtn" class="secondary">⛶ تمام‌صفحه</button><div class="canvas-wrap" id="canvasWrap"><div id="zoomLayer"><canvas id="pdfCanvas" width="1280" height="800"></canvas><canvas id="board" width="1280" height="800"></canvas></div></div><div class="canvas-wrap hidden" id="scratchWrap"><div class="schead"><b class="tool-label">📝 چرک‌نویس</b><button id="scClear" class="secondary hidden" style="padding:4px 9px;font-size:12px">پاک‌کردن</button></div><canvas id="scratch" width="2000" height="2500"></canvas></div></div>
 <div class="hint" style="margin-top:9px">برای نوشتن دقیق‌تر، از قلم لمسی یا ماوس استفاده کن. نوشته‌ها روی صفحه PDF قرار می‌گیرند و خود فایل اصلی تغییر نمی‌کند.</div>
 </div>
 <aside class="side">
@@ -6712,6 +6716,7 @@ function askConfirm(text) {
   });
 }
 function show(id) {
+    if (id !== "classroom") document.documentElement.classList.remove("focus");
   document.documentElement.classList.toggle("incls", id === "classroom");
   ["setup", "auth", "lobby", "classroom"].forEach((x) => $(x).classList.toggle("hidden", x !== id));
   if (id === "lobby") refreshCredit();
@@ -9329,7 +9334,45 @@ function askAttn() {
 setInterval(() => {
   if (isTeacher && channel) renderPeople(channel.presenceState());
 }, 3e4);
-window.__clReady = true;
+function fitFocus() {
+    const on = document.documentElement.classList.contains("focus");
+    const wraps = [$("canvasWrap"), $("scratchWrap")], cvs = [$("board"), $("scratch")];
+    const two = !wraps[1].classList.contains("hidden"), col = innerHeight > innerWidth;
+    const W = innerWidth / (two && !col ? 2 : 1), H = innerHeight / (two && col ? 2 : 1);
+    wraps.forEach((w, i) => {
+      if (on) w.style.setProperty("width", Math.floor(Math.min(W, (H - (i ? 40 : 0)) * cvs[i].width / cvs[i].height)) + "px", "important");
+      else w.style.removeProperty("width");
+    });
+  }
+  function setFocus(on) {
+    const d = document.documentElement;
+    d.classList.toggle("focus", on);
+    $("focusBtn").textContent = on ? "✕ خروج" : "⛶ تمام‌صفحه";
+    try {
+      const inFs = document.fullscreenElement || document.webkitFullscreenElement;
+      const fn = on ? d.requestFullscreen || d.webkitRequestFullscreen : inFs && (document.exitFullscreen || document.webkitExitFullscreen);
+      const p = fn && fn.call(on ? d : document);
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) {}
+    fitFocus();
+    window.dispatchEvent(new Event("resize"));
+  }
+  $("focusBtn").onclick = () => setFocus(!document.documentElement.classList.contains("focus"));
+  ["fullscreenchange", "webkitfullscreenchange"].forEach((n) => document.addEventListener(n, () => {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement && document.documentElement.classList.contains("focus")) setFocus(false);
+  }));
+  window.addEventListener("resize", fitFocus);
+  new MutationObserver(fitFocus).observe($("board"), { attributes: true, attributeFilter: ["width", "height"] });
+  new MutationObserver(fitFocus).observe($("scratchWrap"), { attributes: true, attributeFilter: ["class"] });
+  // برگشت اینترنت یا برگشتن به صفحه: اتصال زنده فوراً وصل و همگام می‌شود
+  function wake() {
+    if (document.hidden || !sb || !channel) return;
+    if (!sb.realtime.isConnected()) sb.realtime.connect();
+    if (!isTeacher) channel.send({ type: "broadcast", event: "need_view", payload: {} });
+  }
+  window.addEventListener("online", wake);
+  document.addEventListener("visibilitychange", wake);
+  window.__clReady = true;
 boot().catch(function(e) {
   show("auth");
   setMsg("authmsg", "خطا در شروع برنامه: " + (e && e.message || e));
