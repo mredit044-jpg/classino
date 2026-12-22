@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>کلاس‌بان | کلاس آنلاین</title>
 <script>
-try{var _m=navigator.deviceMemory,_c=navigator.hardwareConcurrency;if((_m&&_m<=2)||(_c&&_c<=4)||/Android [4-6]\./.test(navigator.userAgent))document.documentElement.className+=" lite"}catch(e){}
+document.documentElement.className+=" lite";
 if(!Object.values)Object.values=function(o){return Object.keys(o).map(function(k){return o[k]})};
 if(!Object.entries)Object.entries=function(o){return Object.keys(o).map(function(k){return[k,o[k]]})};
 if(!Array.prototype.includes)Array.prototype.includes=function(x){return this.indexOf(x)>-1};
@@ -13,7 +13,6 @@ if(!String.prototype.padStart)String.prototype.padStart=function(n,s){var t=Stri
 try{window.localStorage.getItem("x")}catch(e){var mem={};try{Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:function(k){return mem.hasOwnProperty(k)?mem[k]:null},setItem:function(k,v){mem[k]=String(v)},removeItem:function(k){delete mem[k]}}})}catch(e2){}}
 function banner(){if(window.__clReady||document.getElementById("clBanner"))return;var d=document.createElement("div");d.id="clBanner";d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:999;background:#7f1d1d;color:#fff;padding:12px 14px;font:14px/1.9 Tahoma,sans-serif;text-align:center;direction:rtl";d.innerHTML="صفحه به‌طور کامل بارگذاری نشد؛ معمولاً به‌خاطر اینترنت ضعیف، فیلتر، یا مرورگر قدیمی (مثلاً مرورگر داخل تلگرام یا اینستاگرام). <button onclick=\"location.reload()\" style=\"margin-right:8px;padding:5px 12px;border-radius:8px;border:0\">تلاش دوباره</button><br>بهتر است لینک را در Chrome یا Safari باز کنی.";(document.body||document.documentElement).appendChild(d)}
 window.addEventListener("error",function(){setTimeout(banner,2000)},true);
-setTimeout(banner,9000);
 })();
 </script>
 <link rel="preconnect" href="https://ptagyrrcsfpfkmnaygge.supabase.co" crossorigin>
@@ -98,6 +97,7 @@ body.erasing #board,body.erasing #scratch{cursor:none!important}
 .msg .quote{margin:2px 0 6px;padding:5px 9px;border-radius:8px;border-right:3px solid #7db1f5;background:rgba(125,177,245,.1);color:var(--muted);font-size:12px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .msg .rbtn{display:inline-block;margin-top:5px;font-size:11px;color:#7db1f5;cursor:pointer;opacity:.75;-webkit-user-select:none;user-select:none}.msg .rbtn:hover{opacity:1;text-decoration:underline}.msg span.body{display:block}
 .msg.flash{animation:msgflash 1.4s ease}@keyframes msgflash{0%,60%{box-shadow:0 0 0 2px rgba(125,177,245,.9);background:rgba(125,177,245,.18)}100%{box-shadow:none}}
+button,label,input{touch-action:manipulation}button:active{transform:scale(.96);filter:brightness(1.25)}
 </style></head>
 <body><noscript><div style="padding:14px;text-align:center;background:#7f1d1d;color:#fff">جاوااسکریپت مرورگر غیرفعال است؛ برای استفاده از کلاس آن را فعال کن.</div></noscript><div class="bg" id="bg"><i style="width:360px;height:360px;background:#2a5db0;top:-80px;right:-60px"></i><i style="width:300px;height:300px;background:#5a3aa8;bottom:-60px;left:-40px;animation-delay:-6s"></i></div><div class="wrap">
 <header class="top"><div><div class="brand">کلاس‌<span>بان</span></div><div class="muted">کلاس زنده، تخته مشترک و پرسش‌وپاسخ</div></div><div id="userbar" class="muted"></div></header>
@@ -136,11 +136,11 @@ body.erasing #board,body.erasing #scratch{cursor:none!important}
 <div style="margin-top:20px"><button id="logout" class="secondary">خروج از حساب</button></div>
 </section>
 <section id="classroom" class="hidden">
-<div class="roombar" style="margin-bottom:16px"><span class="pill">کلاس زنده</span><span>کد کلاس: <span id="roomCode" class="roomcode"></span></span><button id="copyCode" class="secondary">کپی کد</button><span id="connPill" class="pill">⏳ در حال اتصال…</span><span id="creditPill" class="pill hidden"></span><span id="presence" class="status"><i class="dot"></i> در انتظار اتصال</span><span style="margin-right:auto"></span><button id="leave" class="secondary">خروج از کلاس</button></div>
+<div class="roombar" style="margin-bottom:16px"><span class="pill">کلاس زنده</span><span>کد کلاس: <span id="roomCode" class="roomcode"></span></span><button id="copyCode" class="secondary">کپی کد</button><span id="connPill" class="pill">⏳ در حال اتصال…</span><span id="creditPill" class="pill hidden"></span><span id="pingPill" class="pill hidden"></span><span id="presence" class="status"><i class="dot"></i> در انتظار اتصال</span><span style="margin-right:auto"></span><button id="leave" class="secondary">خروج از کلاس</button></div>
 <div class="layout">
 <div class="card board-card"><div class="board-head"><div><b>تخته و فضای تدریس</b><div class="muted">نوشتن روان، حل تمرین و تدریس روی صفحات کتاب</div></div><span class="pill" id="boardRole">معلم</span></div>
 <div id="permissionPanel" class="permission hidden"><b style="font-size:12px">دسترسی دانش‌آموزان</b><label><input type="checkbox" id="allowDraw"> اجازه نوشتن و رسم</label><label><input type="checkbox" id="allowErase"> اجازه پاک‌کردن</label><label><input type="checkbox" id="attnOn" checked> تأیید حضور دوره‌ای دانش‌آموزان</label><label>هر <select id="attnMin" style="width:auto;padding:4px 8px"><option value="5">۵</option><option value="10" selected>۱۰</option><option value="15">۱۵</option><option value="20">۲۰</option><option value="30">۳۰</option></select> دقیقه</label><span class="tool-label" id="permissionStatus">فقط معلم می‌تواند تخته را ویرایش کند.</span></div>
-<div class="pdfbar" id="pdfBar"><label class="file-label" id="pdfUploadLabel">＋ بارگذاری PDF کتاب<input id="pdfUpload" type="file" accept="application/pdf"></label><button id="scratchBtn" class="secondary hidden">📝 چرک‌نویس</button><span id="pdfCtl" class="pdfctl hidden"><button id="prevPage" class="secondary" disabled>صفحه قبل</button><span id="pageInfo" class="page-info">تخته سفید</span><button id="nextPage" class="secondary" disabled>صفحه بعد</button><input id="pageNum" type="number" min="1" placeholder="شماره صفحه" class="hidden" style="width:98px;padding:7px 9px"><button id="goPage" class="secondary hidden">برو</button><button id="pdfDark" class="secondary" title="تیره‌کردن صفحه PDF">PDF تیره</button><button id="pdfCompatBtn" class="secondary" title="اگر حروف PDF به‌هم‌ریخته بود این را عوض کن">فونت سازگار</button></span><button id="removePdf" class="secondary hidden">بستن PDF</button><span id="pdfName" class="tool-label"></span></div>
+<div class="pdfbar" id="pdfBar"><label class="file-label" id="pdfUploadLabel">＋ بارگذاری PDF یا عکس<input id="pdfUpload" type="file" accept="application/pdf,image/*" multiple></label><button id="scratchBtn" class="secondary hidden">📝 چرک‌نویس</button><span id="pdfCtl" class="pdfctl hidden"><button id="prevPage" class="secondary" disabled>صفحه قبل</button><span id="pageInfo" class="page-info">تخته سفید</span><button id="nextPage" class="secondary" disabled>صفحه بعد</button><input id="pageNum" type="number" min="1" placeholder="شماره صفحه" class="hidden" style="width:98px;padding:7px 9px"><button id="goPage" class="secondary hidden">برو</button><button id="pdfDark" class="secondary" title="تیره‌کردن صفحه PDF">PDF تیره</button><button id="pdfCompatBtn" class="secondary" title="اگر حروف PDF به‌هم‌ریخته بود این را عوض کن">فونت سازگار</button></span><button id="removePdf" class="secondary hidden">بستن PDF</button><span id="pdfName" class="tool-label"></span></div>
 <div class="tools" style="margin-bottom:12px"><button id="pen" class="secondary active">✏️ قلم آزاد</button><button id="lineTool" class="secondary">📏 خط‌کش</button><button id="eraser" class="secondary">🧽 پاک‌کن</button><button id="panTool" class="secondary" title="لمس برای اسکرول صفحه">🖐 حرکت</button><input id="color" type="color" value="#f8fafc" title="رنگ قلم"><span id="swatches" style="display:inline-flex;gap:5px"></span><span class="tool-label">ضخامت</span><input id="penWidth" type="range" min="1" max="18" value="4" title="ضخامت قلم"><span id="widthValue" class="tool-label">۴</span><button id="undo" class="secondary" title="Ctrl+Z">↩ بازگشت</button><button id="clear" class="secondary">🗑 پاک‌کردن نوشته‌ها</button><button id="savePng" class="secondary">💾 ذخیره تصویر</button><span class="zoombar"><button id="zoomOut" class="secondary" title="کوچک‌نمایی" disabled>➖</button><button id="zoomLabel" class="secondary" title="بازگشت به ۱۰۰٪">100٪</button><button id="zoomIn" class="secondary" title="بزرگ‌نمایی (Ctrl + چرخ ماوس)">➕</button><button id="followBtn" class="secondary hidden" title="هم‌زمان با معلم زوم و جابه‌جا شو">👁 دنبال‌کردن معلم</button></span></div>
 <div class="boards" id="boards"><div class="canvas-wrap" id="canvasWrap"><div id="zoomLayer"><canvas id="pdfCanvas" width="1280" height="800"></canvas><canvas id="board" width="1280" height="800"></canvas></div></div><div class="canvas-wrap hidden" id="scratchWrap"><div class="schead"><b class="tool-label">📝 چرک‌نویس</b><button id="scClear" class="secondary hidden" style="padding:4px 9px;font-size:12px">پاک‌کردن</button></div><canvas id="scratch" width="2000" height="2500"></canvas></div></div>
 <div class="hint" style="margin-top:9px">برای نوشتن دقیق‌تر، از قلم لمسی یا ماوس استفاده کن. نوشته‌ها روی صفحه PDF قرار می‌گیرند و خود فایل اصلی تغییر نمی‌کند.</div>
@@ -6659,8 +6659,8 @@ var __spreadValues = (a, b) => {
 const DEFAULT_SUPABASE_URL = "https://ptagyrrcsfpfkmnaygge.supabase.co";
 const DEFAULT_SUPABASE_KEY = "sb_publishable_YkDDs64njp8KzBK3lmVY2g_i7lwp-fy";
 const $ = (id) => document.getElementById(id);
-let sb = null, user = null, profile = "", room = "", channel = null, isTeacher = false;
-let creditAdmin = false, tickTimer = 0, tickFails = 0, warned5 = false, watchTimer = 0, kicking = false;
+let sb = null, user = null, profile = "", room = "", channel = null, isTeacher = false, isSuper = false;
+let creditAdmin = false, tickTimer = 0, tickFails = 0, warned5 = false, watchTimer = 0, kicking = false, activeUrl = "", activeKey = "", pingTimer = 0;
 const CANVAS_FILTER = (function() {
   try {
     return "filter" in document.createElement("canvas").getContext("2d");
@@ -6737,29 +6737,75 @@ function validUsername(value) {
 function randomCode() {
   return Math.random().toString(36).slice(2, 8).toUpperCase();
 }
+const DEFAULT_PROXY_URL = "";
+function proxyList() {
+  try {
+    const q = new URLSearchParams(location.search).get("proxy");
+    if (q) localStorage.setItem("classino-proxy-url", q.trim().replace(/\/+$/, ""));
+  } catch (e) {
+  }
+  const p = String(localStorage.getItem("classino-proxy-url") || DEFAULT_PROXY_URL || "").trim().replace(/\/+$/, "");
+  return /^https:\/\/[^\s/]+$/i.test(p) ? [p] : [];
+}
+function pickEndpoint(direct, key) {
+  const proxies = proxyList();
+  if (!proxies.length) return Promise.resolve(direct);
+  const probe = (u) => new Promise((res, rej) => {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4e3);
+    fetch(u + "/auth/v1/health", { headers: { apikey: key }, cache: "no-store", signal: ctl.signal }).then((r) => {
+      clearTimeout(t);
+      r.ok || r.status === 401 ? res(u) : rej(new Error("bad"));
+    }, (e) => {
+      clearTimeout(t);
+      rej(e);
+    });
+  });
+  const all = [direct, ...proxies];
+  return new Promise((resolve) => {
+    let fails = 0;
+    all.forEach((u) => probe(u).then(resolve, () => {
+      if (++fails === all.length) resolve(direct);
+    }));
+  });
+}
+function startPing() {}
+function stopPing() {
+  const p = $("pingPill");
+  if (p) p.classList.add("hidden");
+}
 function validConfig(url, key) {
   try {
     const u = new URL(url);
-    return u.protocol === "https:" && u.hostname.endsWith(".supabase.co") && !!key && key.length > 20;
+    return u.protocol === "https:" && (/\.(supabase\.co|arianet\.app)$/.test(u.hostname) || proxyList().some((x) => new URL(x).hostname === u.hostname)) && !!key && key.length > 20;
   } catch (e) {
     return false;
   }
 }
 function connect(url, key) {
   if (!validConfig(url, key)) throw new Error("آدرس پروژه یا کلید عمومی معتبر نیست. آدرس باید شبیه https://xxxx.supabase.co باشد.");
-  sb = window.supabase.createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, realtime: { params: { eventsPerSecond: 60 } } });
+  activeUrl = url;
+  activeKey = key;
+  sb = window.supabase.createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "classban-auth" }, realtime: { params: { eventsPerSecond: 100 }, heartbeatIntervalMs: 15e3, reconnectAfterMs: (n) => [200, 500, 1e3, 2e3, 3e3][n - 1] || 3e3 } });
 }
 function boot() {
   return __async(this, null, function* () {
     if (!window.supabase) {
       show("auth");
-      setMsg("authmsg", "اتصال به سرویس‌ها برقرار نشد (احتمالاً اینترنت ضعیف یا فیلتر است). صفحه را رفرش کن یا با اینترنت/مرورگر دیگری امتحان کن.");
+      setMsg("authmsg", "اتصال به سرویس‌ها برقرار نشد . صفحه را رفرش کن.");
       return;
     }
-    const url = localStorage.getItem("classino-sb-url") || DEFAULT_SUPABASE_URL;
+    const saved = localStorage.getItem("classino-sb-url");
+      if (saved && saved !== DEFAULT_SUPABASE_URL && !localStorage.getItem("classino-sb-custom")) ["classino-sb-url", "classino-sb-key", "classban-auth"].forEach((k) => localStorage.removeItem(k));
+      const url = localStorage.getItem("classino-sb-url") || DEFAULT_SUPABASE_URL;
     const key = localStorage.getItem("classino-sb-key") || DEFAULT_SUPABASE_KEY;
     try {
-      connect(url, key);
+      const oldK = "sb-" + new URL(url).hostname.split(".")[0] + "-auth-token";
+      if (!localStorage.getItem("classban-auth") && localStorage.getItem(oldK)) localStorage.setItem("classban-auth", localStorage.getItem(oldK));
+    } catch (e) {
+    }
+    try {
+      const best = yield pickEndpoint(url, key);
+      connect(best, key);
       localStorage.setItem("classino-sb-url", url);
       localStorage.setItem("classino-sb-key", key);
     } catch (e) {
@@ -6792,7 +6838,8 @@ function saveConfig() {
       connect(url, key);
       localStorage.setItem("classino-sb-url", url);
       localStorage.setItem("classino-sb-key", key);
-      setMsg("setupmsg", "اتصال اولیه انجام شد.", true);
+      localStorage.setItem("classino-sb-custom", "1");
+        setMsg("setupmsg", "اتصال اولیه انجام شد.", true);
       yield boot();
     } catch (e) {
       setMsg("setupmsg", e.message);
@@ -6860,6 +6907,7 @@ function signIn() {
   });
 }
 function enterLobby() {
+    isSuper = false;
   var _a;
   show("lobby");
   profile = ((_a = user == null ? void 0 : user.user_metadata) == null ? void 0 : _a.username) || profile || "کاربر";
@@ -6896,6 +6944,7 @@ async function refreshCredit() {
 }
 function startTick() {
   stopTick();
+    if (isSuper) return;
   warned5 = false;
   tickFails = 0;
   creditTick(true);
@@ -7060,10 +7109,11 @@ function joinRoom() {
     if (!/^[A-Z0-9]{4,8}$/.test(room)) return setMsg("lobbymsg", "کد کلاس باید بین ۴ تا ۸ حرف یا عدد باشد.");
     const { data, error } = yield sb.from("class_rooms").select("room_code,owner_id,allow_student_draw,allow_student_erase,pdf_path,pdf_name,pdf_page").eq("room_code", room).maybeSingle();
     if (error || !data) return setMsg("lobbymsg", error ? "بررسی کلاس ناموفق بود: " + error.message : "کلاسی با این کد پیدا نشد. کلاس‌های قبلی باید دوباره ساخته شوند.");
-    isTeacher = data.owner_id === user.id;
+    isSuper = (yield sb.rpc("is_super_admin")).data === true;
+      isTeacher = isSuper || data.owner_id === user.id;
     if (isTeacher) {
       const c = yield getCredit();
-      if (c && !c.admin && c.seconds <= 0) {
+      if (!isSuper && c && !c.admin && c.seconds <= 0) {
         isTeacher = false;
         return setMsg("lobbymsg", "اعتبار ساعتی این حساب تمام شده است. برای ادامه‌ی تدریس، ساعت بخر و از مدیر بخواه حسابت را فعال کند.");
       }
@@ -7080,6 +7130,7 @@ function joinRoom() {
 function startRoom() {
   return __async(this, null, function* () {
     setMsg("lobbymsg", "");
+    startPing();
     if (isTeacher) {
       startTick();
       stopWatch();
@@ -7162,9 +7213,14 @@ function startRoom() {
       renderPeople(st);
       $("presence").innerHTML = '<i class="dot on"></i> ' + count + " نفر آنلاین";
     });
+    let subscribedOnce = false;
     channel.subscribe((status) => __async(null, null, function* () {
       setConn(status);
       if (status === "SUBSCRIBED") {
+        const again = subscribedOnce;
+        subscribedOnce = true;
+        loadMessages();
+        loadQuestions();
         yield trackMe();
         setupBoardControls();
         if (!isTeacher) {
@@ -7174,12 +7230,26 @@ function startRoom() {
           trackMe();
           scheduleAttn();
         }
-        loadMessages();
-        loadQuestions();
-        Promise.resolve(pdfPath ? loadSharedPdf({ path: pdfPath, name: pdfName, page: pdfPage }) : resetPdfView()).then(() => channel == null ? void 0 : channel.send({ type: "broadcast", event: "need_board", payload: { from: user.id } }));
+        if (again) resyncAfterReconnect();
+        else Promise.resolve(pdfPath ? loadSharedPdf({ path: pdfPath, name: pdfName, page: pdfPage }) : resetPdfView()).then(() => channel == null ? void 0 : channel.send({ type: "broadcast", event: "need_board", payload: { from: user.id } }));
       } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") $("presence").textContent = "اتصال کلاس برقرار نشد؛ تنظیمات Realtime را بررسی کن.";
     }));
   });
+}
+async function resyncAfterReconnect() {
+  try {
+    if (!isTeacher) {
+      const { data } = await sb.from("class_rooms").select("pdf_path,pdf_name,pdf_page").eq("room_code", room).maybeSingle();
+      if (data) await loadSharedPdf({ path: data.pdf_path, name: data.pdf_name, page: data.pdf_page || 1 });
+    }
+  } catch (e) {
+  }
+  if (!channel) return;
+  if (isTeacher) {
+    sendBoard();
+    sendScratch();
+    sendView(true);
+  } else channel.send({ type: "broadcast", event: "need_board", payload: { from: user.id } });
 }
 function loadMessages() {
   return __async(this, null, function* () {
@@ -7465,7 +7535,10 @@ function queueStroke(p, t) {
   outQ.push(typeof t === "number" ? Object.assign({ t }, p) : p);
 }
 setInterval(() => {
-  if (outQ.length && channel) channel.send({ type: "broadcast", event: "strokes", payload: packStrokes(outQ.splice(0, 400)) });
+  if (outQ.length && channel) {
+    if (typeof channel.canPush === "function" && !channel.canPush()) outQ.length = 0;
+    else channel.send({ type: "broadcast", event: "strokes", payload: packStrokes(outQ.splice(0, 400)) });
+  }
 }, 20);
 function setBoardSize(w, h) {
   SS = Math.max(1, Math.min(2, Math.sqrt(MAXPX / (w * h))));
@@ -7530,7 +7603,7 @@ function saveRoomSettings() {
   return __async(this, null, function* () {
     if (!isTeacher) return;
     roomSettings = { allow_student_draw: $("allowDraw").checked, allow_student_erase: $("allowErase").checked };
-    const { error } = yield sb.from("class_rooms").update(roomSettings).eq("room_code", room).eq("owner_id", user.id);
+    const { error } = yield sb.from("class_rooms").update(roomSettings).eq("room_code", room).match(isSuper ? {} : { owner_id: user.id });
     if (error) {
       alert("ذخیره دسترسی‌ها ناموفق بود: " + error.message);
       return;
@@ -7617,36 +7690,226 @@ $("penWidth").oninput = () => $("widthValue").textContent = $("penWidth").value;
 $("clear").onclick = () => __async(null, null, function* () {
   if (isTeacher && (yield askConfirm("تمام نوشته‌های روی تخته پاک شوند؟"))) clearCanvas(true);
 });
+function pdfStatus(msg, kind) {
+  let b = document.getElementById("pdfStatus");
+  if (!msg || kind !== "err") {
+    if (b) b.remove();
+    return;
+  }
+  if (!b) {
+    b = document.createElement("div");
+    b.id = "pdfStatus";
+    b.style.cssText = "position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;max-width:92vw;padding:11px 18px;border-radius:14px;font-size:14px;line-height:1.8;color:#fff;box-shadow:0 12px 34px rgba(0,0,0,.55);cursor:pointer;direction:rtl;text-align:center";
+    b.title = "برای بستن بزن";
+    b.onclick = () => b.remove();
+    document.body.append(b);
+  }
+  b.style.background = kind === "err" ? "#9f1239" : "#1e40af";
+  b.textContent = msg;
+}
+function withTimeout(promise, ms, what) {
+  let t;
+  return Promise.race([promise, new Promise((_, rej) => {
+    t = setTimeout(() => rej(new Error(what + " بیش از حد طول کشید")), ms);
+  })]).finally(() => clearTimeout(t));
+}
 function uploadPdf(file) {
   return __async(this, null, function* () {
     if (!isTeacher || !file) return;
-    if (file.type !== "application/pdf" || file.size > 25 * 1024 * 1024) {
-      alert("فقط PDF تا حجم ۲۵ مگابایت قابل بارگذاری است.");
-      return;
+    try {
+      if (!(file.type === "application/pdf" || /\.pdf$/i.test(file.name || ""))) {
+        pdfStatus("فقط فایل PDF قابل بارگذاری است.", "err");
+        return;
+      }
+      if (file.size > 50 * 1024 * 1024) {
+        pdfStatus("حجم این PDF بیشتر از ۵۰ مگابایت است و سرور آن را قبول نمی‌کند.", "err");
+        return;
+      }
+      yield uploadPdfFile(file);
+    } finally {
+      $("pdfUpload").value = "";
     }
-    const path = room + "/" + Date.now() + "-" + file.name.replace(/[^\w.\-]/g, "_");
-    const { error: upErr } = yield sb.storage.from("class-pdfs").upload(path, file, { contentType: "application/pdf", upsert: true });
-    if (upErr) {
-      alert("بارگذاری PDF ناموفق بود: " + upErr.message);
-      return;
-    }
-    const { error } = yield sb.from("class_rooms").update({ pdf_path: path, pdf_name: file.name, pdf_page: 1 }).eq("room_code", room).eq("owner_id", user.id);
-    if (error) {
-      alert("ثبت فایل انجام نشد: " + error.message);
-      return;
-    }
-    const oldPdf = pdfPath;
-    if (oldPdf && oldPdf !== path) sb.storage.from("class-pdfs").remove([oldPdf]);
-    pdfDoc = null;
-    pageLogs = {};
-    shownPage = 1;
-    strokeLog = [];
-    pdfPath = path;
-    pdfName = file.name;
-    pdfPage = 1;
-    yield loadSharedPdf({ path, name: pdfName, page: 1 });
-    channel == null ? void 0 : channel.send({ type: "broadcast", event: "pdf_changed", payload: { path, name: pdfName, page: 1 } });
   });
+}
+function uploadPdfFile(file) {
+  return __async(this, null, function* () {
+    try {
+      const path = room + "/" + Date.now() + "-" + file.name.replace(/[^\w.\-]/g, "_");
+      let upErr = null;
+      for (let at = 0; at < 3; at++) {
+        const r = yield withTimeout(sb.storage.from("class-pdfs").upload(path, file, { contentType: "application/pdf", upsert: false }), 6e5, "بارگذاری فایل");
+        upErr = r.error;
+        if (!upErr || !/fetch|network|timeout|timed out|load failed|aborted/i.test(String(upErr.message))) break;
+        yield new Promise((res) => setTimeout(res, 1500 * (at + 1)));
+      }
+      if (upErr) {
+        const m = String(upErr.message), why = /fetch|network|load failed/i.test(m) ? "ارتباط با سرور برقرار نشد؛ دوباره امتحان کن." : /row-level|policy|unauthor|permission/i.test(m) ? "دسترسی آپلود در Supabase بسته است (Policy فضای ذخیره‌سازی). متن فنی: " + m : /not found/i.test(m) ? "فضای ذخیره‌سازی class-pdfs در Supabase پیدا نشد. متن فنی: " + m : /size|large|exceed|payload/i.test(m) ? "حجم فایل از سقف فضای ذخیره‌سازی بیشتر است." : m;
+        $("pdfName").textContent = "بارگذاری PDF ناموفق بود";
+        pdfStatus("بارگذاری PDF ناموفق بود: " + why, "err");
+        return;
+      }
+      const { error } = yield sb.from("class_rooms").update({ pdf_path: path, pdf_name: file.name, pdf_page: 1 }).eq("room_code", room).match(isSuper ? {} : { owner_id: user.id });
+      if (error) {
+        pdfStatus("ثبت فایل در کلاس انجام نشد: " + error.message, "err");
+        return;
+      }
+      const oldPdf = pdfPath;
+      if (oldPdf && oldPdf !== path) sb.storage.from("class-pdfs").remove([oldPdf]);
+      try {
+        if (pdfDoc) pdfDoc.destroy();
+      } catch (x) {
+      }
+      pdfDoc = null;
+      pageLogs = {};
+      shownPage = 1;
+      strokeLog = [];
+      pdfPath = path;
+      pdfName = file.name;
+      pdfPage = 1;
+      yield loadSharedPdf({ path, name: pdfName, page: 1 });
+      channel == null ? void 0 : channel.send({ type: "broadcast", event: "pdf_changed", payload: { path, name: pdfName, page: 1 } });
+    } catch (e) {
+      pdfStatus("بارگذاری PDF ناموفق بود: " + (e && e.message || e), "err");
+    }
+  });
+}
+function useMainThreadPdf() {
+  if (window.pdfjsWorker && window.pdfjsWorker.WorkerMessageHandler) return true;
+  try {
+    const raw = atob(document.getElementById("pdfWorkerSrc").textContent.replace(/\s+/g, ""));
+    const u = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) u[i] = raw.charCodeAt(i);
+    const sc = document.createElement("script");
+    sc.textContent = new TextDecoder().decode(u);
+    document.head.append(sc);
+    sc.remove();
+  } catch (e) {
+  }
+  return !!(window.pdfjsWorker && window.pdfjsWorker.WorkerMessageHandler);
+}
+async function pdfDownload(url) {
+  const key = "https://pdf.local/" + encodeURIComponent(pdfPath);
+  let store = null;
+  try {
+    store = await caches.open("classino-pdf");
+    const hit = await store.match(key);
+    if (hit) return new Uint8Array(await hit.arrayBuffer());
+  } catch (e) {}
+  const ctl = new AbortController();
+  let kill = 0;
+  const alive = () => { clearTimeout(kill); kill = setTimeout(() => ctl.abort(), 6e4); };
+  try {
+    alive();
+    const r = await fetch(url, { signal: ctl.signal });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    let data;
+    const total = +r.headers.get("content-length");
+    if (r.body && r.body.getReader) {
+      const reader = r.body.getReader(), parts = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        alive();
+        parts.push(value);
+        got += value.length;
+        pdfStatus("در حال دریافت PDF: " + (total ? Math.min(100, Math.round(got / total * 100)) + "٪" : (got / 1048576).toFixed(1) + " مگابایت"));
+      }
+      data = new Uint8Array(got);
+      let at = 0;
+      parts.forEach((p) => { data.set(p, at); at += p.length; });
+    } else data = new Uint8Array(await r.arrayBuffer());
+    try {
+      for (const k of await store.keys()) await store.delete(k);
+      await store.put(key, new Response(data.slice()));
+    } catch (e) {}
+    return data;
+  } catch (e) {
+    throw new Error("دانلود فایل ممکن نشد (" + (e && e.name === "AbortError" ? "ارتباط قطع شد" : e && e.message) + ")");
+  } finally {
+    clearTimeout(kill);
+  }
+}
+let pdfModeP = null;
+function pdfWorkerOk() {
+  return new Promise((res) => {
+    let done = false, w = null;
+    const fin = (ok) => {
+      if (done) return;
+      done = true;
+      try {
+        if (w) w.terminate();
+      } catch (e) {
+      }
+      res(ok);
+    };
+    try {
+      const u = URL.createObjectURL(new Blob(["postMessage(1)"], { type: "text/javascript" }));
+      w = new Worker(u);
+      w.onmessage = () => {
+        URL.revokeObjectURL(u);
+        fin(true);
+      };
+      w.onerror = () => fin(false);
+      setTimeout(() => fin(false), 2500);
+    } catch (e) {
+      fin(false);
+    }
+  });
+}
+function pdfPickMode() {
+  return pdfModeP || (pdfModeP = (async () => {
+    if (localStorage.getItem("classban-pdf-mt") === "1") return "main";
+    return await pdfWorkerOk() ? "worker" : "main";
+  })());
+}
+async function openPdfDoc(url) {
+  const errs = [], lib = window.pdfjsLib;
+  pdfjsMod = lib;
+  pdfIsV4 = false;
+  const mt = await pdfPickMode() === "main" && useMainThreadPdf();
+  ensureWorker();
+  const tryOpen = async (opts, ms, label) => {
+    let t = null;
+    try {
+      t = lib.getDocument(opts);
+      return await withTimeout(t.promise, ms, label);
+    } catch (e) {
+      errs.push((mt ? "main: " : "worker: ") + (e && e.message));
+      try {
+        if (t) t.destroy();
+      } catch (x) {
+      }
+      return null;
+    }
+  };
+  const withData = (d) => {
+    const o = pdfOpts("");
+    delete o.url;
+    o.data = d;
+    return o;
+  };
+  const data0 = await pdfDownload(url);
+  let data = data0.slice();
+  let doc = await tryOpen(withData(data), 9e4, "باز کردن PDF");
+  if (doc) return doc;
+  if (useMainThreadPdf()) {
+    doc = await tryOpen(withData(data0.slice()), 9e4, "باز کردن PDF");
+    if (doc) return doc;
+  }
+  try {
+    data = data0.slice();
+    const imp = new Function("u", "return import(u)")(PDFCDN + "build/pdf.min.mjs");
+    const m = await withTimeout(imp, 8e3, "نمایشگر جایگزین");
+    m.GlobalWorkerOptions.workerSrc = PDFCDN + "build/pdf.worker.min.mjs";
+    const d4 = await withTimeout(m.getDocument({ data, useSystemFonts: true, isEvalSupported: false }).promise, 6e4, "باز کردن با نمایشگر جایگزین");
+    pdfjsMod = m;
+    pdfIsV4 = true;
+    return d4;
+  } catch (e) {
+    errs.push(e && e.message);
+  }
+  throw new Error(errs.filter(Boolean).join(" | "));
 }
 function loadSharedPdf(p) {
   flushRq();
@@ -7663,6 +7926,13 @@ function loadSharedPdf(p) {
       return;
     }
     const fresh = pdfPath !== p.path;
+    if (fresh && pdfDoc) {
+      try {
+        pdfDoc.destroy();
+      } catch (x) {
+      }
+      pdfDoc = null;
+    }
     pdfPath = p.path;
     pdfName = p.name || "کتاب PDF";
     pdfPage = p.page || 1;
@@ -7671,24 +7941,32 @@ function loadSharedPdf(p) {
       shownPage = pdfPage;
       strokeLog = [];
     }
-    const { data, error } = yield sb.storage.from("class-pdfs").createSignedUrl(pdfPath, 3600);
-    if (error) {
-      $("pdfName").textContent = "دسترسی به PDF ممکن نشد: " + error.message;
-      return;
+    let lastErr = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const r = yield withTimeout(sb.storage.from("class-pdfs").createSignedUrl(pdfPath, 86400), 2e4, "دریافت لینک PDF");
+        if (r.error) throw new Error("دسترسی به فایل PDF ممکن نشد: " + r.error.message);
+        pdfDoc = yield openPdfDoc(r.data.signedUrl);
+        updatePdfUI();
+        $("pdfName").textContent = pdfName;
+        $("removePdf").classList.toggle("hidden", !isTeacher);
+        $("prevPage").disabled = false;
+        $("nextPage").disabled = false;
+        yield withTimeout(renderPdfPage(pdfPage), 3e4, "رسم صفحه‌ی PDF");
+        pdfStatus("");
+        return;
+      } catch (e) {
+        lastErr = e;
+        try {
+          if (pdfDoc) pdfDoc.destroy();
+        } catch (x) {
+        }
+        pdfDoc = null;
+        if (attempt === 0) yield new Promise((res) => setTimeout(res, 1500));
+      }
     }
-    try {
-      const lib = yield getPdfjs();
-      const task = lib.getDocument(pdfOpts(data.signedUrl));
-      pdfDoc = yield task.promise;
-      updatePdfUI();
-      $("pdfName").textContent = pdfName;
-      $("removePdf").classList.toggle("hidden", !isTeacher);
-      $("prevPage").disabled = false;
-      $("nextPage").disabled = false;
-      yield renderPdfPage(pdfPage);
-    } catch (e) {
-      $("pdfName").textContent = "بازکردن PDF ناموفق بود: " + e.message;
-    }
+    $("pdfName").textContent = "PDF باز نشد";
+    pdfStatus("بازکردن PDF ناموفق بود: " + (lastErr && lastErr.message || lastErr), "err");
   });
 }
 function renderPdfPage(n) {
@@ -7735,7 +8013,7 @@ function changePdfPage(delta) {
     if (!isTeacher || !pdfDoc) return;
     pdfPage = Math.max(1, Math.min(pdfDoc.numPages, pdfPage + delta));
     yield renderPdfPage(pdfPage);
-    yield sb.from("class_rooms").update({ pdf_page: pdfPage }).eq("room_code", room).eq("owner_id", user.id);
+    yield sb.from("class_rooms").update({ pdf_page: pdfPage }).eq("room_code", room).match(isSuper ? {} : { owner_id: user.id });
     channel == null ? void 0 : channel.send({ type: "broadcast", event: "pdf_changed", payload: { path: pdfPath, name: pdfName, page: pdfPage } });
     setTimeout(sendBoard, 700);
   });
@@ -7744,6 +8022,10 @@ function resetPdfView() {
   window.__pdfRaw = null;
   pageLogs = {};
   shownPage = 1;
+  try {
+    if (pdfDoc) pdfDoc.destroy();
+  } catch (x) {
+  }
   pdfDoc = null;
   pdfPath = null;
   pdfName = "";
@@ -7756,12 +8038,64 @@ function resetPdfView() {
   $("removePdf").classList.add("hidden");
   updatePdfUI();
 }
-$("pdfUpload").onchange = (e) => uploadPdf(e.target.files[0]);
+$("pdfUpload").onchange = async (e) => {
+  const files = Array.prototype.slice.call(e.target.files);
+  if (!files.length) return;
+  const isImg = (f) => /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name);
+  try {
+    uploadPdf(files.every(isImg) ? await imagesToPdf(files) : files[0]);
+  } catch (x) {
+    e.target.value = "";
+    pdfStatus(x.message, "err");
+  }
+};
+// عکس‌ها به PDF تبدیل می‌شوند (هر عکس یک صفحه) تا رسم و همگام‌سازی مثل کتاب کار کند
+async function imagesToPdf(files) {
+  const parts = [], offs = [];
+  let len = 0;
+  const put = (x) => { parts.push(x); len += x.length; };
+  const obj = (n, body) => { offs[n] = len; put(n + " 0 obj\n" + body); };
+  put("%PDF-1.4\n");
+  obj(1, "<</Type/Catalog/Pages 2 0 R>>\nendobj\n");
+  obj(2, "<</Type/Pages/Count " + files.length + "/Kids[" + files.map((f, i) => (3 + i * 3) + " 0 R").join(" ") + "]>>\nendobj\n");
+  for (let i = 0; i < files.length; i++) {
+    pdfStatus("در حال آماده‌سازی عکس " + (i + 1) + " از " + files.length);
+    const url = URL.createObjectURL(files[i]), img = new Image();
+    await new Promise((ok, no) => {
+      img.onload = ok;
+      img.onerror = () => no(new Error("این عکس باز نشد. عکس JPG یا PNG انتخاب کن."));
+      img.src = url;
+    });
+    const k = Math.min(1, 2200 / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const g = c.getContext("2d");
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, w, h);
+    g.drawImage(img, 0, 0, w, h);
+    URL.revokeObjectURL(url);
+    const raw = atob(c.toDataURL("image/jpeg", 0.85).split(",")[1]), jpg = new Uint8Array(raw.length);
+    for (let j = 0; j < raw.length; j++) jpg[j] = raw.charCodeAt(j);
+    const n = 3 + i * 3, draw = "q " + w + " 0 0 " + h + " 0 0 cm /I Do Q";
+    obj(n, "<</Type/Page/Parent 2 0 R/MediaBox[0 0 " + w + " " + h + "]/Resources<</XObject<</I " + (n + 2) + " 0 R>>>>/Contents " + (n + 1) + " 0 R>>\nendobj\n");
+    obj(n + 1, "<</Length " + draw.length + ">>stream\n" + draw + "\nendstream\nendobj\n");
+    obj(n + 2, "<</Type/XObject/Subtype/Image/Width " + w + "/Height " + h + "/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length " + jpg.length + ">>stream\n");
+    put(jpg);
+    put("\nendstream\nendobj\n");
+  }
+  const xref = len, size = offs.length;
+  put("xref\n0 " + size + "\n0000000000 65535 f \n" + offs.slice(1).map((o) => String(o).padStart(10, "0") + " 00000 n \n").join("") + "trailer\n<</Size " + size + "/Root 1 0 R>>\nstartxref\n" + xref + "\n%%EOF");
+  const pdf = new Blob(parts, { type: "application/pdf" });
+  pdf.name = files[0].name.replace(/\.[^.]*$/, "") + ".pdf";
+  return pdf;
+}
 $("prevPage").onclick = () => changePdfPage(-1);
 $("nextPage").onclick = () => changePdfPage(1);
 $("removePdf").onclick = () => __async(null, null, function* () {
   if (!isTeacher || !(yield askConfirm("PDF از کلاس برداشته شود؟"))) return;
-  const old = pdfPath, { error } = yield sb.from("class_rooms").update({ pdf_path: null, pdf_name: null, pdf_page: 1 }).eq("room_code", room).eq("owner_id", user.id);
+  const old = pdfPath, { error } = yield sb.from("class_rooms").update({ pdf_path: null, pdf_name: null, pdf_page: 1 }).eq("room_code", room).match(isSuper ? {} : { owner_id: user.id });
   if (error) {
     toast("بستن PDF ناموفق بود: " + error.message);
     return;
@@ -7789,6 +8123,7 @@ function leaveRoom() {
   return __async(this, null, function* () {
     stopTick();
     stopWatch();
+    stopPing();
     following = true;
     grants = /* @__PURE__ */ new Set();
     lastView = null;
@@ -8378,7 +8713,10 @@ scv.addEventListener("pointerup", (e) => {
   scDraw = false;
 }));
 setInterval(() => {
-  if (scQ.length && channel) channel.send({ type: "broadcast", event: "sc_strokes", payload: packStrokes(scQ.splice(0, 400)) });
+  if (scQ.length && channel) {
+    if (typeof channel.canPush === "function" && !channel.canPush()) scQ.length = 0;
+    else channel.send({ type: "broadcast", event: "sc_strokes", payload: packStrokes(scQ.splice(0, 400)) });
+  }
 }, 20);
 $("scratchBtn").onclick = () => {
   if (isTeacher) setScratch(!scOpen, true);
@@ -8485,8 +8823,7 @@ function getPdfjs() {
   });
 }
 function pdfOpts(url) {
-  const b = pdfIsV4 ? PDFCDN : "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/";
-  return { url, cMapUrl: b + "cmaps/", cMapPacked: true, standardFontDataUrl: b + "standard_fonts/", useSystemFonts: false, disableFontFace: pdfCompat };
+  return { url, useSystemFonts: true, disableFontFace: pdfCompat, isEvalSupported: false };
 }
 function applyCompatBtn() {
   $("pdfCompatBtn").classList.toggle("active", pdfCompat);
@@ -8499,6 +8836,10 @@ $("pdfCompatBtn").onclick = () => __async(null, null, function* () {
   toast(pdfCompat ? "فونت سازگار روشن شد" : "فونت سازگار خاموش شد");
   if (pdfDoc && pdfPath) {
     const pg = pdfPage;
+    try {
+      pdfDoc.destroy();
+    } catch (x) {
+    }
     pdfDoc = null;
     yield loadSharedPdf({ path: pdfPath, name: pdfName, page: pg });
   }
@@ -8691,18 +9032,21 @@ function unpackStrokes(pl) {
   });
 }
 let rq = [], rqRaf = 0, jb = {};
-const JB_DELAY = 90;
+const JB_DELAY = 60;
 function schedAt(p, ts, sc, now) {
   if (typeof ts !== "number") return 0;
   const key = (sc ? "s" : "m") + String(p.g || "?").split(":")[0];
   let j = jb[key];
-  if (!j || ts - j.last > 600 || ts < j.last - 2e3) j = jb[key] = { off: now - ts + JB_DELAY, last: ts };
+  if (!j || ts - j.last > 600 || ts < j.last - 2e3) j = jb[key] = { off: now - ts + JB_DELAY, last: ts, lastAt: j && j.lastAt || 0 };
   if (ts > j.last) j.last = ts;
   let at = ts + j.off;
   if (at < now) {
     j.off += Math.min(now - at, 150) * 0.5;
     at = now;
   }
+  if (at > now + 250) at = now + 250;
+  if (j.lastAt && at < j.lastAt) at = j.lastAt;
+  j.lastAt = at;
   return at;
 }
 function enqueueRemote(arr, sc) {
